@@ -5,6 +5,11 @@ metadata:
   labels:
     app: telemetry-docs
 spec:
+  tolerations:
+    - key: app
+      operator: Equal
+      value: "true"
+      effect: NoSchedule
   containers:
     - name: telemetry-docs
       image: maxpain62/telemetry-docs:latest
