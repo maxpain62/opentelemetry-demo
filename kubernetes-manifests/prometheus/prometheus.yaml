@@ -21,6 +21,11 @@ spec:
         - name: prometheus-volume
           mountPath: /etc/prometheus/
           subPath: prometheus-config.yaml
+      tolerations:
+        - key: app
+          operator: Equal
+          value: "true"
+          effect: NoSchedule
       command:
         - |
           --web.console.templates=/etc/prometheus/consoles
