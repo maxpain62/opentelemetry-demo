@@ -1,8 +1,4 @@
-# Copyright The OpenTelemetry Authors
-# SPDX-License-Identifier: Apache-2.0
-
-ARG OPENSEARCH_IMAGE
-FROM ${OPENSEARCH_IMAGE}
+FROM public.ecr.aws/opensearchproject/opensearch:3.5.0
 
 USER 0
 
