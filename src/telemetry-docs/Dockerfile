@@ -1,6 +1,3 @@
-# Copyright The OpenTelemetry Authors
-# SPDX-License-Identifier: Apache-2.0
-
 # Two-stage build: Generate service-centric Markdown with Weaver, then serve with mkdocs
 
 # Stage 1: Generate Markdown files from telemetry schema using Weaver
@@ -12,7 +9,7 @@ WORKDIR /workspace
 COPY telemetry-schema /workspace/telemetry-schema
 
 # Copy the Weaver templates
-COPY src/telemetry-docs/templates /workspace/templates
+COPY templates /workspace/templates
 
 # Generate service-centric pages and mkdocs.yml using Weaver
 RUN /weaver/weaver registry generate \
@@ -35,7 +32,7 @@ WORKDIR /app
 
 RUN pip install --no-cache-dir mkdocs mkdocs-material
 
-COPY src/telemetry-docs/mkdocs.yml /app/mkdocs-base.yml
+COPY mkdocs.yml /app/mkdocs-base.yml
 COPY --from=registry-builder /workspace/docs /app/docs
 
 RUN mv /app/docs/mkdocs.yml /app/mkdocs.yml && \
@@ -47,11 +44,11 @@ FROM docker.io/nginxinc/nginx-unprivileged:1.29-alpine3.23-otel
 USER 101
 
 COPY --from=site-builder /app/site /static
-COPY src/telemetry-docs/nginx.conf.template /nginx.conf.template
+COPY nginx.conf.template /nginx.conf.template
 
-EXPOSE ${TELEMETRY_DOCS_PORT}
+EXPOSE 8000
 
 STOPSIGNAL SIGQUIT
 
 # Start nginx
-CMD ["/bin/sh" , "-c" , "envsubst '$OTEL_COLLECTOR_HOST $OTEL_COLLECTOR_PORT_GRPC $OTEL_SERVICE_NAME $TELEMETRY_DOCS_PORT' < /nginx.conf.template > /etc/nginx/nginx.conf && exec nginx -g 'daemon off;'"]
+CMD ["/bin/sh" , "-c" , "envsubst 'otel-collector 4317 telemetry-docs 8000' < /nginx.conf.template > /etc/nginx/nginx.conf && exec nginx -g 'daemon off;'"]
