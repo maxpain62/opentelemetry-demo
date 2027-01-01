@@ -9,6 +9,9 @@ spec:
     - name: astronomy-db
       configMap:
         name: astronomy-db
+    - name: astronomy-db-secret
+      secret: 
+        name: astronomy-db
   tolerations:
     - key: app
       operator: Equal
@@ -22,6 +25,9 @@ spec:
       resources:
         limits:
           memory: "80Mi"
+      envFrom:
+        - secretRef:
+            name: astronomy-db
       volumeMounts:
         - name: astronomy-db
           mountPath: /docker-entrypoint-initdb.d/init.sql
