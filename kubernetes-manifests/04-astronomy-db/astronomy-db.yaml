@@ -11,7 +11,7 @@ spec:
         name: astronomy-db
     - name: astronomy-db-secret
       secret: 
-        name: astronomy-db
+        secretName: astronomy-db
   tolerations:
     - key: app
       operator: Equal
