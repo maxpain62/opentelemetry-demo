@@ -6,7 +6,7 @@ metadata:
     app: telemetry-docs
 spec:
   ports:
-    - tergetPort: 8000
+    - targetPort: 8000
       port: 8000
   selector:
     app: telemetry-docs
