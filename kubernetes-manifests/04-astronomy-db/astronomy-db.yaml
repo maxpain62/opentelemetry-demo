@@ -16,7 +16,7 @@ spec:
       effect: NoSchedule
   containers:
     - name: astronomy-db
-      image:
+      image: postgres:17.8
       ports:
         - containerPort: 5432
       resources:

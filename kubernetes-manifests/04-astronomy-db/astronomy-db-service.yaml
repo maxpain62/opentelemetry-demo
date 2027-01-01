@@ -8,5 +8,5 @@ spec:
   selector:
     app: astronomy-db
   ports:
-    - targetPort:
-      port:
+    - targetPort: 5432
+      port: 5432
