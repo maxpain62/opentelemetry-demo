@@ -9,6 +9,11 @@ spec:
     - name: prometheus-volume
       configMap:
         name: prometheus
+  tolerations:
+    - key: app
+      operator: Equal
+      value: "true"
+      effect: NoSchedule
   containers:
     - name: prometheus
       image: quay.io/prometheus/prometheus:v3.9.1
@@ -21,11 +26,6 @@ spec:
         - name: prometheus-volume
           mountPath: /etc/prometheus/
           subPath: prometheus-config.yaml
-      tolerations:
-        - key: app
-          operator: Equal
-          value: "true"
-          effect: NoSchedule
       command:
         - |
           --web.console.templates=/etc/prometheus/consoles
