@@ -13,6 +13,11 @@ spec:
   containers:
     - name: opensearch
       image: maxpain62/opensearch:latest
+      envFrom:
+        - configMapRef:
+            name: opensearch
+        - secretRef:
+            name: opensearch
       ports:
         - containerPort: 9200
       resources:
